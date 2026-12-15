@@ -2,43 +2,56 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(135deg, #fff8fb, #fce8f0, #fff);
+    min-height: 100svh;
+
+    background-color: #fff5d6;
+    background-image: url("milo-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
     font-family: Georgia, serif;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 25px 15px;
 }
 
 .chat-container {
     width: 90%;
     max-width: 650px;
     min-height: 550px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #f4d5e2;
+    background: rgba(255, 253, 239, 0.90);
+    border: 1px solid #f1d99b;
     border-radius: 25px;
     padding: 30px;
-    box-shadow: 0 8px 30px rgba(190, 120, 150, 0.15);
+    box-shadow: 0 8px 30px rgba(190, 150, 65, 0.15);
     text-align: center;
 }
 
 h1 {
-    color: #c47799;
+    color: #b88732;
     font-size: 34px;
 }
 
 .chat-container > p {
-    color: #a77b90;
+    color: #9c814e;
     font-style: italic;
 }
 
 .chat-box {
     height: 320px;
     overflow-y: auto;
-    background: #fff8fb;
-    border: 1px solid #f5dce7;
+    background: #fffaf0;
+    border: 1px solid #f0dfb5;
     border-radius: 18px;
     padding: 20px;
     margin-top: 25px;
@@ -48,8 +61,8 @@ h1 {
 .milo-message {
     display: inline-block;
     max-width: 85%;
-    background: #f8e3ed;
-    color: #765365;
+    background: #f9edc9;
+    color: #705a35;
     padding: 14px 18px;
     border-radius: 18px 18px 18px 5px;
     line-height: 1.6;
@@ -65,18 +78,18 @@ input {
     flex: 1;
     min-width: 0;
     padding: 14px;
-    border: 1px solid #edc8d9;
+    border: 1px solid #e8d39f;
     border-radius: 25px;
     outline: none;
     font-size: 15px;
 }
 
 input:focus {
-    border-color: #cc86a6;
+    border-color: #c69b4b;
 }
 
 button {
-    background: #d58eac;
+    background: #d5aa55;
     color: white;
     border: none;
     padding: 12px 22px;
@@ -86,15 +99,41 @@ button {
 }
 
 button:hover {
-    background: #bd7293;
+    background: #b88a36;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+    body {
+        background-image: url("milo-mobile.png");
+        background-size: cover;
+        background-position: center;
+        align-items: flex-start;
+        padding: 20px 12px;
+    }
+
     .chat-container {
-        padding: 18px;
+        width: 100%;
+        min-height: auto;
+        padding: 20px 15px;
+        background: rgba(255, 253, 239, 0.92);
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .chat-box {
+        height: 45vh;
+        min-height: 250px;
+        padding: 15px;
     }
 
     .message-input {
         flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        min-height: 45px;
     }
 }
