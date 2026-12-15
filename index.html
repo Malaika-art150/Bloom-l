@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom 🌷</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="floating-decor" id="floatingDecor"></div>
+    <main class="welcome">
+        <h1>Welcome to Bloom <span>🌷</span></h1>
+        <div class="heart">♡　✦　♡</div>
+      <p>No  worries  buddy, just  say, and  let  go. ♡</p>
+  <button onclick="window.location.href='get-started.html'">
+    Click to Explore
+</button>
+    </main>
+<script>
+const decor = document.getElementById("floatingDecor");
+
+const symbols = ["♡", "✦", "★", "♡", "✧", "✷", "✴", "☆"];
+
+const colors = [
+    "#FFF000",
+    "#FFFFFF",
+    "#EAFBFF",
+    "#FFE8A3"
+];
+
+function createDecor() {
+    const item = document.createElement("span");
+
+    item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 95 + "vw";
+
+    item.style.color =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    item.style.fontSize = (20 + Math.random() * 22) + "px";
+
+    item.style.setProperty(
+        "--speed",
+        (4 + Math.random() * 3) + "s"
+    );
+
+    if (["✦", "★", "✧", "✷", "✴", "☆"].includes(item.textContent)) {
+        item.style.animationName = "twinkleFloat";
+    }
+
+    decor.appendChild(item);
+
+    setTimeout(() => item.remove(), 7000);
+}
+
+// Start immediately when the page opens
+for (let i = 0; i < 8; i++) {
+    setTimeout(createDecor, i * 150);
+}
+
+// Continue creating decorations
+setInterval(createDecor, 650);
+</script>
+
+<script src="sound.js"></script>
+</body>
+</html>

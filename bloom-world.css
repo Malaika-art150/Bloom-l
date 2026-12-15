@@ -1,0 +1,77 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("bloom-world-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Georgia, serif;
+}
+
+.bloom-world {
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    padding: 35px;
+    background: rgba(235, 255, 250, 0.55);
+    border-radius: 25px;
+}
+
+.bloom-world h1 {
+    color: #286f65;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome-text {
+    color: #397e73;
+    font-size: 19px;
+    margin-bottom: 35px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.menu button {
+    background: #579b8c;
+    color: white;
+    border: 1px solid #397e73;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu button:hover {
+    background: #34796d;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+    .bloom-world {
+        padding: 20px;
+    }
+
+    .bloom-world h1 {
+        font-size: 28px;
+    }
+
+    .menu button {
+        width: 100%;
+    }
+}

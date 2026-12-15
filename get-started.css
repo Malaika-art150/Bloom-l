@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("get-started-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.get-started {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(250, 244, 255, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    box-shadow: 0 8px 35px rgba(105, 73, 145, 0.2);
+}
+
+h1 {
+    color: #76549c;
+    font-size: 34px;
+}
+
+.get-started p {
+    color: #9276ae;
+    font-size: 17px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+label {
+    color: #76549c;
+    font-size: 16px;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #d7c1eb;
+    border-radius: 14px;
+    background: #fffaff;
+    font-size: 15px;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: #a987cf;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8965b4;
+}
+.gender-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.gender-bubble {
+    cursor: pointer;
+}
+
+.gender-bubble input {
+    position: absolute;
+    opacity: 0;
+}
+
+.gender-bubble span {
+    display: inline-block;
+    padding: 13px 19px;
+    border-radius: 35px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ddc9ef;
+    color: #76549c;
+    box-shadow: 0 5px 12px rgba(120, 85, 160, 0.10);
+    transition: all 0.25s ease;
+}
+
+.gender-bubble:hover span {
+    transform: translateY(-4px) scale(1.05);
+    background: #f2e8ff;
+    box-shadow: 0 8px 18px rgba(120, 85, 160, 0.2);
+}
+
+.gender-bubble input:checked + span {
+    background: #a987cf;
+    color: white;
+    border-color: #a987cf;
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(120, 85, 160, 0.25);
+}
+
+.gender-bubble input:focus-visible + span {
+    outline: 2px solid #76549c;
+    outline-offset: 3px;
+}

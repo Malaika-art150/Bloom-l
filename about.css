@@ -1,0 +1,73 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("introduction-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Georgia, serif;
+    padding: 35px 20px;
+}
+
+.introduction {
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    padding: 35px;
+    background: rgba(255, 250, 250, 0.38);
+    border-radius: 25px;
+}
+
+.introduction h1 {
+    color: #b65378;
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+.intro-text p {
+    color: #754858;
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #d982a2;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #bd6386;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .introduction {
+        padding: 20px;
+    }
+
+    .introduction h1 {
+        font-size: 29px;
+    }
+
+    .intro-text p {
+        font-size: 16px;
+    }
+}

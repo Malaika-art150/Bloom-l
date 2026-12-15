@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started — Bloom</title>
+    <link rel="stylesheet" href="get-started.css">
+</head>
+
+<body>
+
+    <main class="get-started">
+        <h1>Get Started ♡</h1>
+        <p>Let's get to know you!</p>
+
+        <form id="userForm">
+
+            <label for="userName">Your Name</label>
+            <input
+                type="text"
+                id="userName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label>Your Gender</label>
+
+<div class="gender-options">
+    <label class="gender-bubble">
+        <input type="radio" name="gender" value="Male" required>
+        <span>Male</span>
+    </label>
+
+    <label class="gender-bubble">
+        <input type="radio" name="gender" value="Female">
+        <span>Female</span>
+    </label>
+
+    <label class="gender-bubble">
+        <input type="radio" name="gender" value="Other">
+        <span>Other</span>
+    </label>
+
+    <label class="gender-bubble">
+        <input type="radio" name="gender" value="Prefer not to say">
+        <span>Prefer not to say</span>
+    </label>
+</div>
+
+            <button type="submit">Submit ♡</button>
+
+        </form>
+    </main>
+
+    <script>
+document.getElementById("userForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("userName").value.trim();
+
+    const selectedGender = document.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+    if (!name || !selectedGender) {
+        alert("Please enter your name and select your gender.");
+        return;
+    }
+
+    localStorage.setItem("bloomUserName", name);
+    localStorage.setItem("bloomUserGender", selectedGender.value);
+
+    window.location.href = "about.html";
+});
+</script>
+
+<script src="sound.js"></script>
+</body>
+</html>
