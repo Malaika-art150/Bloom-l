@@ -64,6 +64,35 @@ function playSparkle() {
         oscillator.stop(startTime + 0.26);
     });
 }
+function playPageMagic() {
+    if (!soundEnabled) return;
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    [659, 880, 1047, 1319].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        const start = now + index * 0.13;
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.13, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(start);
+        oscillator.stop(start + 0.66);
+    });
+}
 
 document.addEventListener("pointerdown", playBubble);
 
@@ -73,5 +102,9 @@ window.bloomSound = {
         localStorage.setItem("bloomSoundEnabled", soundEnabled);
         return soundEnabled;
     },
-    sparkle: playSparkle
+    sparkle: playSparkle,
+    pageMagic: playPageMagic
 };
+window.addEventListener("pageshow", () => {
+    window.bloomSound?.pageMagic();
+});
