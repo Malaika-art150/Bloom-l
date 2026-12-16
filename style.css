@@ -115,3 +115,73 @@ button {
         transform: translateY(-110vh) scale(1.4);
     }
 }
+@media (max-width: 600px) {
+
+    body {
+        min-height: 100svh;
+        background-image: url("bloom-flowers-mobile.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+
+        padding: 20px 12px;
+    }
+
+    .welcome {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px 0;
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .heart {
+        font-size: 24px;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 13px 24px;
+    }
+}
+@media (max-width: 600px) {
+    body {
+        min-height: 100svh;
+        background-image: url("bloom-flowers-mobile.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-attachment: scroll;
+        padding: 20px 12px;
+    }
+
+    .welcome {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px 0;
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .heart {
+        font-size: 24px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}

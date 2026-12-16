@@ -2,20 +2,28 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: #d9f3eb;
     background-image: url("bloom-world-bg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     font-family: Georgia, serif;
+    padding: 25px 15px;
 }
 
 .bloom-world {
@@ -29,13 +37,13 @@ body {
 
 .bloom-world h1 {
     color: #286f65;
-    font-size: 38px;
+    font-size: clamp(26px, 5vw, 38px);
     margin-bottom: 15px;
 }
 
 .welcome-text {
     color: #397e73;
-    font-size: 19px;
+    font-size: clamp(16px, 3vw, 19px);
     margin-bottom: 35px;
 }
 
@@ -63,15 +71,70 @@ body {
 }
 
 @media (max-width: 600px) {
+
+    body {
+        align-items: center;
+        padding: 20px 12px;
+
+        background-size: auto 100%;
+        background-position: center center;
+    }
+
     .bloom-world {
-        padding: 20px;
+        width: 94%;
+        padding: 22px 15px;
+        background: rgba(235, 255, 250, 0.68);
     }
 
     .bloom-world h1 {
-        font-size: 28px;
+        font-size: 27px;
+    }
+
+    .welcome-text {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .menu {
+        gap: 12px;
     }
 
     .menu button {
         width: 100%;
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
+@media (max-width: 600px) {
+    body {
+        min-height: 100svh;
+        background-image: url("bloom-world-mobile.png");
+        background-size: 100% 100%;
+        background-position: center;
+        padding: 20px 12px;
+    }
+
+    .bloom-world {
+        width: 100%;
+        padding: 22px 14px;
+    }
+
+    .bloom-world h1 {
+        font-size: 27px;
+    }
+
+    .welcome-text {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+
+    .menu button {
+        width: 100%;
+        min-height: 46px;
+        font-size: 15px;
     }
 }

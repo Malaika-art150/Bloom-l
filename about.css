@@ -71,3 +71,35 @@ button:hover {
         font-size: 16px;
     }
 }
+@media (max-width: 600px) {
+    body {
+        min-height: 100svh;
+        background-image: url("introduction-mobile.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-attachment: scroll;
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .introduction {
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .introduction h1 {
+        font-size: 27px;
+        margin-bottom: 20px;
+    }
+
+    .intro-text p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 13px 22px;
+    }
+}

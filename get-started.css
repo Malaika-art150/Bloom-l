@@ -117,3 +117,40 @@ button:hover {
     outline: 2px solid #76549c;
     outline-offset: 3px;
 }
+@media (max-width: 600px) {
+    body {
+        min-height: 100svh;
+        background-image: url("get-started-mobile.png");
+        background-size: 100% 100%;
+        background-position: center;
+        padding: 20px 12px;
+    }
+
+    .get-started {
+        width: 100%;
+        max-width: 430px;
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .get-started p {
+        font-size: 16px;
+    }
+
+    .gender-options {
+        gap: 9px;
+    }
+
+    .gender-bubble span {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    input, select, button {
+        width: 100%;
+        min-height: 45px;
+    }
+}
