@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journal | Bloom</title>
+    <link rel="stylesheet" href="my-journal.css">
+</head>
+
+<body>
+
+    <main class="journal-container">
+
+        <h1 data-i18n="journalTitle">My Little Journal 🍂</h1>
+        <p data-i18n="journalIntro">A quiet place for your thoughts and feelings.</p>
+<p id="journalDate"></p>
+      <div class="journal-mood">
+
+    <h2>How are you feeling today? ♡</h2>
+
+    <select id="journalMood">
+        <option value="happy">😊 Happy</option>
+        <option value="peaceful">🌿 Peaceful</option>
+        <option value="sad">🌧️ Sad</option>
+        <option value="grateful">🤎 Grateful</option>
+        <option value="anxious">🦋 Anxious</option>
+        <option value="motivated">🌻 Motivated</option>
+        <option value="tired">☁️ Tired</option>
+        <option value="hopeful">🌸 Hopeful</option>
+    </select>
+
+</div>  
+<button
+    type="button"
+    id="journalHistoryBtn"
+    onclick="window.location.href='journal-entries.html'">
+    📖 Journal History
+</button>
+<section class="journal-questions">
+
+            <div class="question-card">
+                <h2>🌿 <span data-i18n="selfGrowth">Self Growth</span></h2>
+               <p data-i18n="questionMistakes">What did you learn from your mistakes?</p>
+                <textarea placeholder="Write your thoughts here..."></textarea>
+            </div>
+
+            <div class="question-card">
+               <h2>☀️ <span data-i18n="tomorrow">Tomorrow</span></h2>
+                <p data-i18n="questionTomorrow">What would you like to do tomorrow?</p>
+                <textarea placeholder="Write your plans here..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h2>🤎 <span data-i18n="forgiveness">Forgiveness</span></h2>
+               <p data-i18n="questionForgive">Is there someone you wish to forgive?</p>
+                <textarea placeholder="Write your thoughts here..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h2>🍁 <span data-i18n="apologies">Apologies</span></h2>
+               <p data-i18n="questionApologize">Is there someone you owe an apology to?</p>
+                <textarea placeholder="Write your thoughts here..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h2>🪞 <span data-i18n="selfAwareness">Self Awareness</span></h2>
+               <p data-i18n="questionHabit">What was your one bad habit you noticed today?</p>
+                <textarea placeholder="Be honest with yourself..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h2>💭 <span data-i18n="wisdom">Wisdom</span></h2>
+               <p data-i18n="questionAdvice">What advice would you give others?</p>
+                <textarea placeholder="Share your wisdom..."></textarea>
+            </div>
+
+            <div class="question-card">
+                <h2>🌻 <span data-i18n="futureMe">Future Me</span></h2>
+               <p data-i18n="questionFuture">Where do you want to see yourself in 5 years?</p>
+                <textarea placeholder="Dream a little..."></textarea>
+            </div>
+
+            <div class="falling-leaves">
+    <span>🍂</span>
+    <span>🍁</span>
+    <span>🍂</span>
+    <span>🍁</span>
+    <span>🍂</span>
+    <span>🍁</span>
+    <span>🍂</span>
+    <span>🍁</span>
+    <span>🍂</span>
+    <span>🍁</span>
+</div>
+            <div class="question-card">
+                <h2>☕ <span data-i18n="gratitude">Gratitude</span></h2>
+                <p data-i18n="questionGratitude">What are you thankful for today?</p>
+                <textarea placeholder="Write something you're grateful for..."></textarea>
+            </div>
+
+        </section>
+
+        <div class="save-journal">
+    <button type="button" id="saveJournal">Save My Journal 🍂</button>
+    <p id="saveMessage"></p>
+</div>
+    </main>
+
+    <script src="sound.js"></script>
+
+    <script src="my-journal.js"></script>
+<script src="translations.js"></script>
+
+</body>
+</html>
