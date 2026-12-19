@@ -23,13 +23,12 @@
                 Milo 🐹
             </button>
 
-            <button>
-                My Journal 📖
-            </button>
-
-            <button>
-                My Space ✨
-            </button>
+           <button data-i18n="myJournal"
+    onclick="window.location.href='my-journal.html'">
+    My Journal 📖
+</button>
+          
+            <button data-i18n="mySpace">My Space</button>
             
             <button>
              Quran -The Holy Guidance 🎀✨
@@ -48,18 +47,42 @@
             
             <button>
                 Your Mood Suggestion Bar 😉
-            </button>
-            
-            </button>
-            <button>
-                Settings ⚙️
-            </button>
+           </button>
+               
+           
+           <button>
+            Make Suggestions To Improve Our App😁
+           </button>
+           
+     <button data-i18n="settings" onclick="openLanguageSettings()">   
+    Settings ⚙️
+</button>
+   <div id="languagePopup" class="language-popup">
+    <h2>Choose Your Language 🌍</h2>
 
-        </div>
+    <button onclick="setBloomLanguage('en')">
+        English
+    </button>
+
+    <button onclick="setBloomLanguage('roman')">
+        Roman Urdu
+    </button>
+
+    <button onclick="setBloomLanguage('ur')">
+        اردو
+    </button>
+
+    <button onclick="closeLanguageSettings()">
+        Close ✕
+    </button>
+</div>    
+
+</div>
 
     </main>
 
     <script src="sound.js"></script>
 
+<script src="translations.js"></script>
 </body>
 </html>

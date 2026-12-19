@@ -108,9 +108,10 @@ body {
 @media (max-width: 600px) {
     body {
         min-height: 100svh;
-        background-image: url("bloom-world-mobile.png");
-        background-size: 100% 100%;
-        background-position: center;
+        background-image: url("bloom-world-mobile.png?v=2");
+      background-size: 100% auto;
+background-position: center top;
+background-repeat: repeat-y;
         padding: 20px 12px;
     }
 
@@ -137,4 +138,43 @@ body {
         min-height: 46px;
         font-size: 15px;
     }
+}
+.language-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 28px;
+    background: #fff8ed;
+    border: 2px solid #b99472;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-align: center;
+}
+
+.language-popup h2 {
+    color: #65432f;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.language-popup button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: #795438;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.language-popup button:hover {
+    background: #5e3d29;
 }
