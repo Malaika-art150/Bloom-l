@@ -50,3 +50,14 @@ saveButton.addEventListener("click", function () {
 localStorage.setItem("mood-" + dateKey, moodSelect.value);
     saveMessage.textContent = "Today's journal is saved! 🍂";
 });
+const resetButton = document.getElementById("resetJournal");
+
+resetButton.addEventListener("click", function () {
+    const textareas = document.querySelectorAll(".question-card textarea");
+
+    textareas.forEach(function (textarea) {
+        textarea.value = "";
+    });
+
+    saveMessage.textContent = "Your journal is fresh again. 🍂";
+});

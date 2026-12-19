@@ -1,5 +1,97 @@
 const savedEntries = document.getElementById("savedEntries");
 
+const calendarMonth = document.getElementById("calendarMonth");
+const calendarDays = document.getElementById("calendarDays");
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
+
+let currentCalendarDate = new Date();
+let selectedDate = null;
+
+function renderCalendar() {
+    const year = currentCalendarDate.getFullYear();
+    const month = currentCalendarDate.getMonth();
+
+    calendarMonth.textContent = currentCalendarDate.toLocaleDateString(
+        "en-US",
+        { month: "long", year: "numeric" }
+    );
+
+    calendarDays.innerHTML = "";
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+        calendarDays.appendChild(document.createElement("span"));
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateButton = document.createElement("button");
+        dateButton.textContent = day;
+
+       const savedDateKey =
+    year + "-" +
+    String(month + 1).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0");
+
+if (localStorage.getItem("journal-" + savedDateKey)) {
+    dateButton.style.border = "2px solid #d4a373";
+    dateButton.style.fontWeight = "bold";
+dateButton.style.boxShadow = "0 0 0 2px #d4a373";
+} 
+        const dateKey =
+            year + "-" +
+            String(month + 1).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+       dateButton.addEventListener("click", function () {
+    selectedDate = dateKey;
+    renderCalendar();
+
+    const cards = document.querySelectorAll(".journal-card");
+    let foundEntry = false;
+
+    cards.forEach(function(card) {
+        if (card.dataset.entryDate === dateKey) {
+            card.style.display = "block";
+            foundEntry = true;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    const oldMessage = document.getElementById("dateMessage");
+    if (oldMessage) oldMessage.remove();
+
+    if (!foundEntry) {
+        const message = document.createElement("p");
+        message.id = "dateMessage";
+        message.textContent = "No journal entry saved for this day. 🍂";
+        savedEntries.appendChild(message);
+    }
+});
+
+        if (selectedDate === dateKey) {
+            dateButton.style.background = "#a77b60";
+            dateButton.style.color = "white";
+        }
+
+        calendarDays.appendChild(dateButton);
+    }
+}
+
+prevMonth.addEventListener("click", function () {
+    currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+    renderCalendar();
+});
+
+nextMonth.addEventListener("click", function () {
+    currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+    renderCalendar();
+});
+
+renderCalendar();
 const journalQuestions = [
     "What did you learn from your mistakes?",
     "What would you like to do tomorrow?",
@@ -96,14 +188,21 @@ journalKeys.forEach(function(key) {
 
     const card = document.createElement("div");
     card.className = "journal-card";
+   card.dataset.entryDate = date;
     card.style.background = details.background;
 
-    const picture = document.createElement("div");
-    picture.textContent = details.picture;
-    picture.style.fontSize = "55px";
-    picture.style.textAlign = "center";
-    picture.style.padding = "15px";
+   const picture = document.createElement("img");
 
+picture.src = "mood-" + mood + ".png";
+picture.alt = details.heading;
+
+picture.style.width = "100%";
+picture.style.maxWidth = "220px";
+picture.style.height = "200px";
+picture.style.objectFit = "contain";
+picture.style.display = "block";
+picture.style.margin = "0 auto 15px";
+picture.style.borderRadius = "15px";
     const title = document.createElement("h3");
     title.textContent = details.heading;
 
