@@ -353,3 +353,20 @@ font-size: 14px;
         padding: 12px 15px;
     }
 }
+button#resetJournal {
+    background: linear-gradient(135deg, #d98b45, #b76532) !important;
+    color: #fffaf0 !important;
+    border: 2px solid #a9582b !important;
+    border-radius: 18px !important;
+    padding: 12px 24px !important;
+    font-family: Georgia, serif !important;
+    font-size: 15px !important;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(139, 75, 35, 0.2);
+    transition: 0.3s ease;
+}
+
+button#resetJournal:hover {
+    background: linear-gradient(135deg, #bd7135, #96502a) !important;
+    transform: translateY(-2px);
+}
